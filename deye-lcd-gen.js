@@ -12,7 +12,7 @@
   const classicCardTag = "deye-lcd-tehnika-original";
   if (customElements.get(cardTag)) return;
 
-  const version = "GEN 3.7.27";
+  const version = "GEN 3.7.28";
   const currentVersion = version.replace(/^[^\d]*/, "");
   const models = [3, 5, 6, 8, 10, 12, 15, 20, 30, 80, 160];
   const defaultModel = 8;
@@ -1223,16 +1223,18 @@
 
   function genAlertMarkup() {
     const label = pair("Air alert", "Повітряна тривога");
-    return `<g class="gen-alert" transform="translate(333 150)" role="button" tabindex="0"
+    return `<g class="gen-alert" role="button" tabindex="0"
       aria-haspopup="dialog" aria-label="Повітряна тривога" ${textAttributes(label, "label")} data-gen-alert hidden>
       <title ${textAttributes(label)}>Повітряна тривога</title>
-      <rect class="gen-alert-pill" x="-36" y="-10" width="72" height="20" rx="10"/>
-      <g class="gen-alert-siren" aria-hidden="true">
-        <path d="M-7.5,-3.2 h3.6 l6.6,-5.4 v17.2 l-6.6,-5.4 h-3.6 z"/>
-        <path class="gen-alert-wave" d="M4.6,-4.2 q2.6,4.2 0,8.4 M7.4,-7 q4.4,7 0,14"/>
+      <g transform="translate(193 43)">
+        <rect class="gen-alert-pill" x="-36" y="-10" width="72" height="20" rx="10"/>
+        <g class="gen-alert-siren" aria-hidden="true">
+          <path d="M-7.5,-3.2 h3.6 l6.6,-5.4 v17.2 l-6.6,-5.4 h-3.6 z"/>
+          <path class="gen-alert-wave" d="M4.6,-4.2 q2.6,4.2 0,8.4 M7.4,-7 q4.4,7 0,14"/>
+        </g>
+        <text class="gen-alert-word" y="3.6" lengthAdjust="spacingAndGlyphs" data-gen-alert-word></text>
       </g>
-      <text class="gen-alert-word" y="3.6" lengthAdjust="spacingAndGlyphs" data-gen-alert-word></text>
-      <g class="gen-landscape-only gen-alert-beacon" transform="translate(5.4 26.8)" aria-hidden="true">
+      <g class="gen-landscape-only gen-alert-beacon" transform="translate(338.4 176.8)" aria-hidden="true">
         <defs>
           <radialGradient id="gen-alert-halo"><stop class="gen-alert-glow-stop" offset="0" stop-opacity=".85"/><stop class="gen-alert-glow-stop" offset=".45" stop-opacity=".35"/><stop class="gen-alert-glow-stop" offset="1" stop-opacity="0"/></radialGradient>
           <linearGradient id="gen-alert-dome" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop class="gen-alert-fill-stop" offset=".45"/><stop class="gen-alert-fill-stop" offset="1"/></linearGradient>
@@ -2314,7 +2316,6 @@
     @media (prefers-reduced-motion: reduce) { :is(.gen-alert-halo,.gen-alert-dome) { animation:none; } }
     :host([data-motion="off"]) .gen-alert-pill { animation:none; }
     @media (prefers-reduced-motion: reduce) { .gen-alert-pill { animation:none; } }
-    .screen[data-gen-alert-on] .gen-home-label { display:none; }
     .screen[data-hide-gen-labels] :is(.inverter-label,.gen-battery-label,.gen-home-label,.gen-makeskyblue-label,.gen-micro-label) { display:none; }
     .gen-battery-label,.gen-battery-power,.gen-home-label,.gen-home-power,.gen-makeskyblue-label,.gen-makeskyblue-power,.gen-micro-label,.gen-micro-power { fill:#242a20; font-size:9px; font-weight:700; }
     .gen-battery-power,.gen-home-power,.gen-makeskyblue-power,.gen-micro-power { font-size:10px; }
@@ -8811,7 +8812,6 @@ ${gridStyles}
     updateAlert(states) {
       const kind = Object.keys(genAlertKinds).find(name => states[this.config[genAlertKinds[name].key]]?.state === "on");
       this.genAlert.toggleAttribute("hidden", !kind);
-      this.screen.toggleAttribute("data-gen-alert-on", Boolean(kind));
       if (!kind) { delete this.genAlert.dataset.kind; return; }
       const { word, width } = genAlertKinds[kind];
       const text = local(word, this.config);
